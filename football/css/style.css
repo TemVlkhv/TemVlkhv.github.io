@@ -392,6 +392,7 @@ body {
   .players__title,
   .atmosphere__title,
   .next-match__title {
+    letter-spacing: 0;
     font-size: 64px;
     line-height: 1;
   }
