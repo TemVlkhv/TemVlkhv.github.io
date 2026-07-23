@@ -71,6 +71,7 @@ body {
 .top__inner {
   padding-block: 50px;
   min-height: calc(100vh - 136px);
+  min-height: calc(100dvh - 136px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -218,6 +219,7 @@ body {
 }
 .atmosphere__inner {
   min-height: 100vh;
+  min-height: 100dvh;
   padding-block: 40px 114px;
   display: flex;
   flex-direction: column;
@@ -322,6 +324,7 @@ body {
   background-repeat: no-repeat;
   background-position: top center;
   min-height: 100vh;
+  min-height: 100dvh;
   padding: 237px 0;
   text-align: center;
 }
