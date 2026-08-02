@@ -67,6 +67,8 @@ body {
   font-weight: 400;
   line-height: 1.5;
   color: var(--dark-text-color);
+}
+.page-wrapper {
   overflow-x: hidden;
 }
 
@@ -101,7 +103,11 @@ body {
   line-height: 49px;
   line-height: 1.15;
 }
-/* ------------------------------------хедер--------------------- */
+.menu__btn {
+  display: none;
+}
+
+/* ------------------------------------стилі секцій--------------------- */
 .header {
   background-image: url("../images/header-bg.jpg");
   background-image: -webkit-image-set(
@@ -272,7 +278,6 @@ body {
   transform: rotate(180deg);
 }
 
-/* -----------етапи */
 .steps {
   padding: 70px 0 100px;
   background-color: var(--dark-bg-color);
@@ -576,6 +581,53 @@ body {
     flex-wrap: wrap;
     margin-bottom: 30px;
   }
+  .menu__list {
+    position: absolute;
+    inset: 0;
+    background-color: var(--dark-bg-color);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-100%);
+    transition: transform 0.3s;
+  }
+  .menu__list.active {
+    transform: translateY(0);
+  }
+  .menu__btn {
+    display: flex;
+    width: 40px;
+    height: 24px;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+  }
+  .menu__btn::after,
+  .menu__btn::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: var(--light-text-color);
+  }
+  .menu__btn::before {
+    top: 0;
+  }
+  .menu__btn::after {
+    bottom: 0;
+  }
+
+  .menu__btn span {
+    height: 3px;
+    width: 100%;
+    background-color: var(--light-text-color);
+  }
 }
 @media (max-width: 840px) {
   .footer__inner {
@@ -599,6 +651,26 @@ body {
   .request,
   .footer {
     padding: 50px 0;
+  }
+  .phone {
+    padding-right: 20px;
+  }
+  .phone img {
+    width: 20px;
+    height: 20px;
+  }
+  .phone span {
+    display: none;
+  }
+  .header__title {
+    font-size: 56px;
+    padding-top: 50px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .header__text {
+    font-size: 22px;
+    margin-bottom: 20px;
   }
 
   .services__item {
@@ -684,6 +756,16 @@ body {
   }
 }
 @media (max-width: 414px) {
+  .header__top {
+    padding: 40px 0;
+  }
+  .header__title {
+    font-size: 48px;
+    line-height: 1.1;
+  }
+  .header__text {
+    font-size: 20px;
+  }
   .projects__item {
     padding: 10px;
   }
