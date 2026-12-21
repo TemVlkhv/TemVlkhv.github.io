@@ -317,6 +317,7 @@ body {
     margin-left: auto; /* Притискає телефон вправо до бургера */
     margin-right: 15px; /* Відступ між телефоном і бургером */
     order: 0;
+    padding: 5px;
   }
 
   .link__btn {
