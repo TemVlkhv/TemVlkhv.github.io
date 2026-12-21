@@ -43,8 +43,12 @@ ol[role="list"] {
 body {
   min-height: 100vh;
   line-height: 1.5;
+  display: flex;
+  flex-direction: column;
 }
-
+main {
+  flex-grow: 1;
+}
 /* 6. Менший міжрядковий інтервал для заголовків та інтерактивних елементів */
 h1,
 h2,
@@ -230,6 +234,18 @@ body {
   flex-shrink: 0;
   justify-self: end;
 }
+
+/* ----footer */
+.footer {
+  background-color: grey;
+  color: white;
+  border-radius: 30px;
+  min-height: 250px;
+}
+.footer-wrapper {
+  display: flex;
+}
+
 @media (max-width: 1500px) {
   .nav__list {
     gap: 5px;
@@ -240,7 +256,7 @@ body {
 }
 @media (max-width: 1200px) {
 }
-@media (max-width: 999px) {
+@media (max-width: 900px) {
   .container {
     padding: 0 30px;
   }
