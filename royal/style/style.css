@@ -1,0 +1,327 @@
+/*
+Theme Name:  Royal Theme
+Author: Artem Volokhov
+Description: Королівська тема для продажу нерухомості
+Version: 1.0
+Text Domain royal
+*/
+/* 1. Передбачувана блокова модель */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Заборона автоматичного збільшення шрифту на мобільних пристроях */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+/* 3. Прибирання стандартних нижніх відступів */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin-block-end: 0;
+}
+
+/* 4. Скидання маркерів лише для списків із роллю list (для доступності в Safari) */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+/* 5. Базові налаштування сторінки */
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* 6. Менший міжрядковий інтервал для заголовків та інтерактивних елементів */
+h1,
+h2,
+h3,
+h4,
+button,
+input,
+label {
+  line-height: 1.1;
+}
+
+/* 7. Збалансоване перенесення рядків у заголовках */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* 8. Акуратне підкреслення для посилань без класів */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+  color: currentColor;
+}
+
+/* 9. Адаптивні зображення та медіа */
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+/* 10. Успадкування шрифтів елементами форм */
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* 11. Мінімальна висота для багаторядкових полів без атрибута rows */
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+/* 12. Відступ зверху при переході за якірним посиланням */
+:target {
+  scroll-margin-block: 5ex;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+
+  color: #363034;
+}
+/* Підключення Montserrat Regular (400) */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Підключення Montserrat SemiBold (600) */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  background-color: #fff;
+  line-height: 1.5;
+  color: #54474f;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 400; /* Підтягне файл Montserrat-Regular.woff2 */
+}
+.container {
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+/* -----header*/
+.nav {
+  display: flex;
+  font-size: clamp(18px, 0.43vw + 13.65px, 22px);
+
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  position: relative;
+}
+.nav__menu {
+  display: contents;
+
+  width: 100%;
+}
+
+.nav__list {
+  flex-grow: 1;
+  align-self: center;
+
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 0.52vw + 5px, 15px);
+  list-style: none;
+}
+.logo {
+  display: block;
+  align-self: center;
+  max-width: 125px;
+  max-height: 100px;
+  min-width: 100px;
+  min-height: 63px;
+}
+.nav__item {
+  display: flex;
+  align-items: center;
+}
+.nav__link {
+  display: flex;
+  text-decoration: none;
+  color: #212121;
+  padding: clamp(10px, 0.52vw + 5px, 15px);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  line-height: 1.5;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  text-align: center;
+}
+.nav__link:hover {
+  background-color: #efefec;
+}
+.link__btn {
+  display: flex;
+  text-decoration: none;
+  color: #fff;
+  background-color: #97820b;
+  font-weight: 600;
+  padding: clamp(10px, 0.52vw + 5px, 15px);
+  border-radius: 10px;
+  transition: all 0.5s ease;
+  border: 1px solid #97820b;
+  order: 2;
+}
+.link__btn:hover {
+  background-color: #fff;
+  color: #363034;
+}
+.btn-phone {
+  display: flex;
+  order: 1;
+
+  gap: 8px;
+  text-decoration: none;
+  background-color: #efefec;
+  font-weight: 400;
+  padding: clamp(10px, 0.52vw + 5px, 15px);
+  border-radius: 10px;
+  color: #333333;
+  border: 1px solid #333333;
+  align-items: center;
+
+  align-self: center;
+}
+.btn-phone__numbers {
+  white-space: nowrap;
+}
+.btn-phone svg {
+  flex-shrink: 0;
+  fill: #333333;
+}
+.burger {
+  display: none; /* Ховаємо бургер на ПК */
+  flex-shrink: 0;
+  justify-self: end;
+}
+@media (max-width: 1500px) {
+  .nav__list {
+    gap: 5px;
+  }
+  .btn-phone__numbers {
+    display: none;
+  }
+}
+@media (max-width: 1200px) {
+}
+@media (max-width: 999px) {
+  .container {
+    padding: 0 30px;
+  }
+  .burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+    justify-self: end;
+    order: 0;
+    flex-shrink: 0;
+  }
+
+  .burger span {
+    width: 100%;
+    height: 3px;
+    background-color: #000; /* Колір ліній бургера */
+    transition: all 0.3s ease;
+  }
+
+  /* Анімація бургера в хрестик при відкритті */
+  .burger.active span:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+  }
+  .burger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .burger.active span:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+  }
+
+  /* Виїзне меню */
+  .nav__menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    position: fixed;
+    top: 0;
+    right: -100%; /* Сховано за правим краєм */
+    width: 100%;
+    max-width: 320px;
+    height: 100vh;
+    background-color: #fff; /* Фон меню */
+    padding: 80px 20px 30px;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
+    z-index: 1000;
+  }
+
+  .nav__menu.active {
+    right: 0; /* Виїжджає на екран */
+  }
+
+  .nav__list {
+    display: flex;
+    justify-content: start;
+    padding: 100px 0 0 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    flex-grow: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .btn-phone {
+    margin-left: auto; /* Притискає телефон вправо до бургера */
+    margin-right: 15px; /* Відступ між телефоном і бургером */
+    order: 0;
+  }
+
+  .link__btn {
+    order: 0;
+    width: fit-content; /* Стискає кнопку по ширині контенту */
+    text-align: center;
+  }
+}
